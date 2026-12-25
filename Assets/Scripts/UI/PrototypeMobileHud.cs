@@ -1,6 +1,7 @@
 using UnityEngine;
 using CorruptState.Player;
 using CorruptState.Economy;
+using CorruptState.Interaction;
 
 namespace CorruptState.UI
 {
@@ -9,6 +10,8 @@ namespace CorruptState.UI
         [SerializeField] private ThirdPersonPlayerController player;
         [SerializeField] private PlayerNeeds needs;
         [SerializeField] private Wallet wallet;
+        [SerializeField] private PlayerRuntimeProfile profile;
+        [SerializeField] private InteractionScanner interactionScanner;
         private Rect moveArea;
         private int activeFinger = -1;
         private Vector2 joystick;
@@ -50,13 +53,11 @@ namespace CorruptState.UI
             float buttonW = Mathf.Clamp(Screen.width * 0.18f, 84f, 150f);
             float buttonH = Mathf.Clamp(Screen.height * 0.09f, 54f, 90f);
             Rect interact = new Rect(Screen.width - buttonW - 22f, Screen.height - buttonH - 28f, buttonW, buttonH);
-            if (GUI.Button(interact, "INTERACT"))
-            {
-                // Interaction actions are connected to world interactables in the next UI milestone.
-            }
+            if (GUI.Button(interact, "INTERACT") && interactionScanner != null)
+                interactionScanner.TryInteract(player != null ? player.gameObject : null);
             Rect save = new Rect(Screen.width - buttonW - 22f, Screen.height - (buttonH * 2f) - 42f, buttonW, buttonH * 0.72f);
-            if (GUI.Button(save, "SAVE") && GetComponent<PlayerRuntimeProfile>() != null)
-                GetComponent<PlayerRuntimeProfile>().Save();
+            if (GUI.Button(save, "SAVE") && profile != null)
+                profile.Save();
         }
     }
 }
