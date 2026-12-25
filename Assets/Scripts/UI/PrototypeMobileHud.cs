@@ -29,7 +29,8 @@ namespace CorruptState.UI
                 if (touch.fingerId != activeFinger) continue;
                 found = true;
                 Vector2 center = new Vector2(Screen.width * 0.20f, Screen.height * 0.80f);
-                joystick = Vector2.ClampMagnitude((guiPoint - center) / 95f, 1f);
+                Vector2 delta = (guiPoint - center) / 95f;
+                joystick = Vector2.ClampMagnitude(new Vector2(delta.x, -delta.y), 1f);
                 if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
                 {
                     activeFinger = -1;
@@ -55,7 +56,7 @@ namespace CorruptState.UI
             Rect moveBase = new Rect(Screen.width * 0.20f - 54f, Screen.height * 0.80f - 54f, 108f, 108f);
             GUI.Box(moveBase, "MOVE");
             Rect moveKnob = new Rect(moveBase.center.x - 19f + joystick.x * 34f,
-                moveBase.center.y - 19f + joystick.y * 34f, 38f, 38f);
+                moveBase.center.y - 19f - joystick.y * 34f, 38f, 38f);
             GUI.Box(moveKnob, "");
 
             Rect interact = new Rect(Screen.width - buttonW - 22f, Screen.height - buttonH - 28f, buttonW, buttonH);
