@@ -10,7 +10,7 @@ namespace CorruptState.Input
 
         private void Update()
         {
-            if (player == null) return;
+            if (player == null || (Application.isMobilePlatform && joystick == null)) return;
             Vector2 input = joystick != null ? joystick.Direction :
                 new Vector2(UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical"));
             player.SetMoveInput(input);
