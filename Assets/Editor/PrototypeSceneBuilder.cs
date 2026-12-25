@@ -11,6 +11,10 @@ using CorruptState.Economy;
 using CorruptState.Inventory;
 using CorruptState.UI;
 using CorruptState.Interaction;
+using CorruptState.Jobs;
+using CorruptState.Factions;
+using CorruptState.Progression;
+using CorruptState.Onboarding;
 
 namespace CorruptState.Editor
 {
@@ -50,6 +54,10 @@ namespace CorruptState.Editor
             PlayerNeeds needs = player.GetComponent<PlayerNeeds>();
             Wallet wallet = player.GetComponent<Wallet>();
             player.AddComponent<InventorySystem>();
+            player.AddComponent<JobAssignment>();
+            player.AddComponent<FactionMembership>();
+            player.AddComponent<PlayerProgression>();
+            player.AddComponent<CitizenOnboarding>();
             InteractionScanner scanner = player.AddComponent<InteractionScanner>();
 
             Camera camera = Camera.main;
