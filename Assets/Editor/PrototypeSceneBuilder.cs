@@ -15,6 +15,7 @@ using CorruptState.Jobs;
 using CorruptState.Factions;
 using CorruptState.Progression;
 using CorruptState.Onboarding;
+using CorruptState.Phone;
 
 namespace CorruptState.Editor
 {
@@ -58,6 +59,7 @@ namespace CorruptState.Editor
             player.AddComponent<FactionMembership>();
             player.AddComponent<PlayerProgression>();
             player.AddComponent<CitizenOnboarding>();
+            player.AddComponent<PhoneController>();
             InteractionScanner scanner = player.AddComponent<InteractionScanner>();
 
             Camera camera = Camera.main;
