@@ -33,6 +33,10 @@ This document translates the supplied 34-page CORRUPT STATE RP design into imple
 - Prison administration
 - Bank services
 
+## Vehicles and properties
+- Vehicle definitions, early arcade driving controller, and future ownership/garage integration.
+- Property definitions, purchase/rental state, and rent-expiry tracking.
+
 ## Economy
 - Wallet and bank accounts
 - ATM transactions
