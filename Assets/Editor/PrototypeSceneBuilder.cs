@@ -32,15 +32,34 @@ namespace CorruptState.Editor
             ground.name = "Prototype_Ground";
             ground.transform.localScale = new Vector3(12f, 1f, 12f);
 
+            Material roadMaterial = new Material(Shader.Find("Standard"));
+            roadMaterial.color = new Color(0.12f, 0.13f, 0.15f);
+            Material buildingMaterial = new Material(Shader.Find("Standard"));
+            buildingMaterial.color = new Color(0.48f, 0.52f, 0.58f);
+            Material waterMaterial = new Material(Shader.Find("Standard"));
+            waterMaterial.color = new Color(0.08f, 0.34f, 0.48f);
+
+            CreateBlock("Main_Road_East_West", new Vector3(0f, 0.04f, 0f), new Vector3(120f, 0.08f, 5f), roadMaterial);
+            CreateBlock("Main_Road_North_South", new Vector3(0f, 0.05f, 0f), new Vector3(5f, 0.09f, 120f), roadMaterial);
+            CreateBlock("Coastal_Water", new Vector3(54f, -0.03f, 0f), new Vector3(10f, 0.04f, 120f), waterMaterial);
+
             for (int x = -5; x <= 5; x++)
             for (int z = -5; z <= 5; z++)
             {
-                if ((x + z) % 3 != 0 || (Mathf.Abs(x) < 2 && Mathf.Abs(z) < 2)) continue;
+                if (x == 0 || z == 0 || (Mathf.Abs(x) <= 1 && Mathf.Abs(z) <= 1)) continue;
+                float height = 5f + Mathf.Abs((x * 7 + z * 11) % 5) * 2.5f;
                 GameObject block = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                block.name = "City_Block";
-                block.transform.position = new Vector3(x * 4f, 1.5f, z * 4f);
-                block.transform.localScale = new Vector3(2.5f, 3f, 2.5f);
+                block.name = "City_Building";
+                block.transform.position = new Vector3(x * 9f, height * 0.5f, z * 9f);
+                block.transform.localScale = new Vector3(6f, height, 6f);
+                block.GetComponent<Renderer>().material = buildingMaterial;
             }
+
+            CreateDistrictSign("DOWNTOWN", new Vector3(0f, 3f, 14f));
+            CreateDistrictSign("COASTAL DISTRICT", new Vector3(42f, 3f, 18f));
+            CreateDistrictSign("FOREST DISTRICT", new Vector3(-42f, 3f, 18f));
+            CreateDistrictSign("MOUNTAIN DISTRICT", new Vector3(-42f, 3f, -42f));
+            CreateDistrictSign("DESERT DISTRICT", new Vector3(42f, 3f, -42f));
 
             GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player";
@@ -101,6 +120,28 @@ namespace CorruptState.Editor
             };
             AssetDatabase.SaveAssets();
             Debug.Log("CORRUPT STATE prototype scene generated.");
+        }
+
+        private static void CreateBlock(string name, Vector3 position, Vector3 scale, Material material)
+        {
+            GameObject block = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            block.name = name;
+            block.transform.position = position;
+            block.transform.localScale = scale;
+            block.GetComponent<Renderer>().material = material;
+        }
+
+        private static void CreateDistrictSign(string label, Vector3 position)
+        {
+            GameObject sign = new GameObject("District_Sign_" + label.Replace(" ", "_"));
+            sign.transform.position = position;
+            TextMesh text = sign.AddComponent<TextMesh>();
+            text.text = label;
+            text.fontSize = 48;
+            text.characterSize = 0.16f;
+            text.anchor = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignment.Center;
+            text.color = Color.white;
         }
     }
 }
