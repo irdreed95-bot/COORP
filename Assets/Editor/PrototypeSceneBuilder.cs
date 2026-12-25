@@ -32,12 +32,9 @@ namespace CorruptState.Editor
             ground.name = "Prototype_Ground";
             ground.transform.localScale = new Vector3(12f, 1f, 12f);
 
-            Material roadMaterial = new Material(Shader.Find("Standard"));
-            roadMaterial.color = new Color(0.12f, 0.13f, 0.15f);
-            Material buildingMaterial = new Material(Shader.Find("Standard"));
-            buildingMaterial.color = new Color(0.48f, 0.52f, 0.58f);
-            Material waterMaterial = new Material(Shader.Find("Standard"));
-            waterMaterial.color = new Color(0.08f, 0.34f, 0.48f);
+            Material roadMaterial = CreateMaterial(new Color(0.12f, 0.13f, 0.15f));
+            Material buildingMaterial = CreateMaterial(new Color(0.48f, 0.52f, 0.58f));
+            Material waterMaterial = CreateMaterial(new Color(0.08f, 0.34f, 0.48f));
 
             CreateBlock("Main_Road_East_West", new Vector3(0f, 0.04f, 0f), new Vector3(120f, 0.08f, 5f), roadMaterial);
             CreateBlock("Main_Road_North_South", new Vector3(0f, 0.05f, 0f), new Vector3(5f, 0.09f, 120f), roadMaterial);
@@ -120,6 +117,15 @@ namespace CorruptState.Editor
             };
             AssetDatabase.SaveAssets();
             Debug.Log("CORRUPT STATE prototype scene generated.");
+        }
+
+        private static Material CreateMaterial(Color color)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) shader = Shader.Find("Standard");
+            Material material = new Material(shader);
+            material.color = color;
+            return material;
         }
 
         private static void CreateBlock(string name, Vector3 position, Vector3 scale, Material material)
