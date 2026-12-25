@@ -16,6 +16,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Verify Unity license secret
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Unity license is not configured. Add UNITY_LICENSE in repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Build with Unity
         uses: game-ci/unity-builder@v4
         env:
@@ -24,9 +33,10 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           targetPlatform: Android
+          unityVersion: auto
           buildsPath: build
           buildName: CORRUPT_STATE_RP
-          androidAppBundle: false
+          androidExportType: androidPackage
           allowDirtyBuild: true
 
       - name: Upload APK
