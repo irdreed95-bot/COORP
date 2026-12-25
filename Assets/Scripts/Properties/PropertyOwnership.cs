@@ -1,4 +1,5 @@
 using UnityEngine;
+using CorruptState.Economy;
 
 namespace CorruptState.Properties
 {
@@ -14,18 +15,23 @@ namespace CorruptState.Properties
         public bool IsOwned => !string.IsNullOrWhiteSpace(ownerCitizenId);
         public bool IsRented => rented;
 
-        public bool Purchase(string citizenId)
+        public bool Purchase(string citizenId, Wallet wallet)
         {
-            if (definition == null || IsOwned || string.IsNullOrWhiteSpace(citizenId)) return false;
+            if (definition == null || IsOwned || string.IsNullOrWhiteSpace(citizenId) ||
+                wallet == null || definition.PurchasePrice <= 0 ||
+                !wallet.TrySpend(definition.PurchasePrice)) return false;
             ownerCitizenId = citizenId;
             rented = false;
+            rentPaidUntilUtc = 0;
             return true;
         }
 
-        public bool Rent(string citizenId, long paidUntilUtc)
+        public bool Rent(string citizenId, long paidUntilUtc, Wallet wallet)
         {
             if (definition == null || IsOwned || string.IsNullOrWhiteSpace(citizenId) ||
-                paidUntilUtc <= System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()) return false;
+                wallet == null || definition.WeeklyRent <= 0 ||
+                paidUntilUtc <= System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() ||
+                !wallet.TrySpend(definition.WeeklyRent)) return false;
             ownerCitizenId = citizenId;
             rented = true;
             rentPaidUntilUtc = paidUntilUtc;
