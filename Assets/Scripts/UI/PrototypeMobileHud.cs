@@ -52,10 +52,22 @@ namespace CorruptState.UI
 
             float buttonW = Mathf.Clamp(Screen.width * 0.18f, 84f, 150f);
             float buttonH = Mathf.Clamp(Screen.height * 0.09f, 54f, 90f);
+            Rect moveBase = new Rect(Screen.width * 0.20f - 54f, Screen.height * 0.80f - 54f, 108f, 108f);
+            GUI.Box(moveBase, "MOVE");
+            Rect moveKnob = new Rect(moveBase.center.x - 19f + joystick.x * 34f,
+                moveBase.center.y - 19f + joystick.y * 34f, 38f, 38f);
+            GUI.Box(moveKnob, "");
+
             Rect interact = new Rect(Screen.width - buttonW - 22f, Screen.height - buttonH - 28f, buttonW, buttonH);
             if (GUI.Button(interact, "INTERACT") && interactionScanner != null)
                 interactionScanner.TryInteract(player != null ? player.gameObject : null);
-            Rect save = new Rect(Screen.width - buttonW - 22f, Screen.height - (buttonH * 2f) - 42f, buttonW, buttonH * 0.72f);
+            Rect jump = new Rect(Screen.width - (buttonW * 2f) - 34f, Screen.height - buttonH - 28f, buttonW, buttonH);
+            if (GUI.Button(jump, "JUMP") && player != null) player.Jump();
+
+            Rect sprint = new Rect(Screen.width - buttonW - 22f, Screen.height - (buttonH * 2f) - 42f, buttonW, buttonH * 0.72f);
+            if (player != null) player.SetSprint(GUI.RepeatButton(sprint, "SPRINT"));
+
+            Rect save = new Rect(Screen.width - buttonW - 22f, Screen.height - (buttonH * 3f) - 52f, buttonW, buttonH * 0.62f);
             if (GUI.Button(save, "SAVE") && profile != null)
                 profile.Save();
         }
