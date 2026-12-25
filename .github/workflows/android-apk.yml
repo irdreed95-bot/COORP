@@ -2,8 +2,6 @@ name: Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 permissions:
   contents: read
@@ -16,12 +14,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify Unity license secret
+      - name: Check build prerequisites
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         run: |
           if [ -z "$UNITY_LICENSE" ]; then
-            echo "::error::Unity license is not configured. Add UNITY_LICENSE in repository Settings > Secrets and variables > Actions."
+            echo "Unity license setup is intentionally deferred until the game is ready for its release build."
             exit 1
           fi
 
