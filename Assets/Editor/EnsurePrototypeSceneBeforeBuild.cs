@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.IO;
+using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 
@@ -13,6 +14,9 @@ namespace CorruptState.Editor
         {
             if (!File.Exists("Assets/Scenes/Prototype.unity"))
                 PrototypeSceneBuilder.Generate();
+
+            if (report.summary.platform == BuildTarget.Android)
+                MobileProjectSettings.Apply();
         }
     }
 }
