@@ -10,6 +10,7 @@ using CorruptState.Input;
 using CorruptState.Economy;
 using CorruptState.Inventory;
 using CorruptState.UI;
+using CorruptState.Interaction;
 
 namespace CorruptState.Editor
 {
@@ -49,6 +50,7 @@ namespace CorruptState.Editor
             PlayerNeeds needs = player.GetComponent<PlayerNeeds>();
             Wallet wallet = player.GetComponent<Wallet>();
             player.AddComponent<InventorySystem>();
+            InteractionScanner scanner = player.AddComponent<InteractionScanner>();
 
             Camera camera = Camera.main;
             if (camera == null)
@@ -62,6 +64,9 @@ namespace CorruptState.Editor
             SerializedObject serialized = new SerializedObject(controller);
             serialized.FindProperty("cameraTransform").objectReferenceValue = camera.transform;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            SerializedObject scannerSerialized = new SerializedObject(scanner);
+            scannerSerialized.FindProperty("viewCamera").objectReferenceValue = camera;
+            scannerSerialized.ApplyModifiedPropertiesWithoutUndo();
 
             GameObject input = new GameObject("Prototype_Input");
             input.AddComponent<PrototypeInputBridge>();
@@ -75,6 +80,8 @@ namespace CorruptState.Editor
             hudSerialized.FindProperty("player").objectReferenceValue = controller;
             hudSerialized.FindProperty("needs").objectReferenceValue = needs;
             hudSerialized.FindProperty("wallet").objectReferenceValue = wallet;
+            hudSerialized.FindProperty("profile").objectReferenceValue = profile;
+            hudSerialized.FindProperty("interactionScanner").objectReferenceValue = scanner;
             hudSerialized.ApplyModifiedPropertiesWithoutUndo();
 
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/Prototype.unity");
