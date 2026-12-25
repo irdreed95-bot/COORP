@@ -7,6 +7,9 @@ namespace CorruptState.Player
     {
         [SerializeField] private Transform cameraTransform;
         [SerializeField] private float moveSpeed = 4.2f;
+        [SerializeField] private float sprintMultiplier = 1.55f;
+        [SerializeField] private float jumpHeight = 1.25f;
+        private bool sprinting;
         [SerializeField] private float rotationSpeed = 12f;
         [SerializeField] private float gravity = -20f;
 
@@ -15,6 +18,12 @@ namespace CorruptState.Player
         private Vector2 moveInput;
 
         public void SetMoveInput(Vector2 input) => moveInput = Vector2.ClampMagnitude(input, 1f);
+        public void SetSprint(bool value) => sprinting = value;
+        public void Jump()
+        {
+            if (controller != null && controller.isGrounded)
+                verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        }
 
         private void Awake()
         {
@@ -43,7 +52,8 @@ namespace CorruptState.Player
                 verticalVelocity.y = -2f;
 
             verticalVelocity.y += gravity * Time.deltaTime;
-            Vector3 motion = direction.normalized * (moveSpeed * Mathf.Clamp01(direction.magnitude));
+            float currentSpeed = moveSpeed * (sprinting ? sprintMultiplier : 1f);
+            Vector3 motion = direction.normalized * (currentSpeed * Mathf.Clamp01(direction.magnitude));
             motion.y = verticalVelocity.y;
             controller.Move(motion * Time.deltaTime);
         }
