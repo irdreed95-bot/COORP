@@ -14,6 +14,9 @@ Implemented code foundations:
 - Wallet transactions and cash balance.
 - Inventory item definitions and stack/capacity logic.
 - Reusable job and faction/rank data definitions.
+- Job assignment and shift payout, faction membership and rank progression.
+- Citizen onboarding step framework, player XP progression, and phone navigation shell.
+- Bank account, property ownership/rental, and early vehicle data/physics foundations.
 - World interaction base class and raycast scanner.
 - Editor scene generator and Android project settings bootstrap.
 - Manual GitHub Actions Android APK workflow (release license intentionally deferred).
@@ -34,7 +37,7 @@ The workflow is in `.github/workflows/android-apk.yml` and is manual-only. Unity
 
 ## Design scope
 
-See [the implementation map](Documentation/GAME_DESIGN_IMPLEMENTATION_MAP.md). The feature scope is based on the supplied CORRUPT STATE RP design document. Unclear or conflicting specifications are tracked as open decisions.
+See [the implementation map](Documentation/GAME_DESIGN_IMPLEMENTATION_MAP.md) and [technical architecture](Documentation/TECHNICAL_ARCHITECTURE.md). The feature scope is based on the supplied CORRUPT STATE RP design document. Unclear or conflicting specifications are tracked as open decisions.
 
 ## Roadmap
 
