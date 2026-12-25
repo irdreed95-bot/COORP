@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace CorruptState.Editor
         [MenuItem("CORRUPT STATE/Generate Prototype Scene")]
         public static void Generate()
         {
+            Directory.CreateDirectory("Assets/Scenes");
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             scene.name = "Prototype";
 
@@ -33,12 +35,12 @@ namespace CorruptState.Editor
 
             GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player";
-            player.transform.position = new Vector3(0f, 1.1f, 0f);
+            player.transform.position = new Vector3(0f, 1.05f, 0f);
             Object.DestroyImmediate(player.GetComponent<CapsuleCollider>());
             CharacterController cc = player.AddComponent<CharacterController>();
             cc.height = 2f;
             cc.radius = 0.45f;
-            cc.center = new Vector3(0f, 1f, 0f);
+            cc.center = Vector3.zero;
             ThirdPersonPlayerController controller = player.AddComponent<ThirdPersonPlayerController>();
 
             Camera camera = Camera.main;
