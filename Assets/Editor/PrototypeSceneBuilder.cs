@@ -7,6 +7,9 @@ using UnityEngine.SceneManagement;
 using CorruptState.Player;
 using CorruptState.CameraSystem;
 using CorruptState.Input;
+using CorruptState.Economy;
+using CorruptState.Inventory;
+using CorruptState.UI;
 
 namespace CorruptState.Editor
 {
@@ -42,6 +45,10 @@ namespace CorruptState.Editor
             cc.radius = 0.45f;
             cc.center = Vector3.zero;
             ThirdPersonPlayerController controller = player.AddComponent<ThirdPersonPlayerController>();
+            PlayerRuntimeProfile profile = player.AddComponent<PlayerRuntimeProfile>();
+            PlayerNeeds needs = player.GetComponent<PlayerNeeds>();
+            Wallet wallet = player.GetComponent<Wallet>();
+            player.AddComponent<InventorySystem>();
 
             Camera camera = Camera.main;
             if (camera == null)
@@ -61,6 +68,14 @@ namespace CorruptState.Editor
             SerializedObject bridge = new SerializedObject(input.GetComponent<PrototypeInputBridge>());
             bridge.FindProperty("player").objectReferenceValue = controller;
             bridge.ApplyModifiedPropertiesWithoutUndo();
+
+            GameObject hudObject = new GameObject("Prototype_Mobile_HUD");
+            PrototypeMobileHud hud = hudObject.AddComponent<PrototypeMobileHud>();
+            SerializedObject hudSerialized = new SerializedObject(hud);
+            hudSerialized.FindProperty("player").objectReferenceValue = controller;
+            hudSerialized.FindProperty("needs").objectReferenceValue = needs;
+            hudSerialized.FindProperty("wallet").objectReferenceValue = wallet;
+            hudSerialized.ApplyModifiedPropertiesWithoutUndo();
 
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/Prototype.unity");
             EditorBuildSettings.scenes = new[]
