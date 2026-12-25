@@ -15,7 +15,7 @@ namespace CorruptState.UI
 
         private void Update()
         {
-            moveArea = new Rect(0f, 0f, Screen.width * 0.48f, Screen.height * 0.55f);
+            moveArea = new Rect(0f, Screen.height * 0.45f, Screen.width * 0.48f, Screen.height * 0.55f);
             bool found = false;
             for (int i = 0; i < UnityEngine.Input.touchCount; i++)
             {
